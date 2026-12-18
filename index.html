@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shorter Waves: How Mobile Networks Evolved from 1G to 7G</title>
+  <meta name="description" content="Shorter Waves follows mobile networks from 1G to 7G through wavelength, latency and data rate, with a timeline, generation profiles, comparisons and a clear line between facts, targets and speculation.">
+  <meta name="author" content="Ibrahim">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M2 22c3-14 5-14 7 0s3 12 5 0 2-10 3.5 0 1.5 9 2.5 0 1-8 1.8 0 .8 7 1.3 0 .6-6 1-0' fill='none' stroke='%23f5a02b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="bar">
+    <a class="logo" href="#start">Shorter Waves</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Sections</button>
+    <nav class="menu" id="menu" aria-label="Sections">
+      <a href="#bench">Wavelength</a>
+      <a href="#history">Timeline</a>
+      <a href="#profiles">Generations</a>
+      <a href="#latency">Latency game</a>
+      <a href="#versus">Compare</a>
+      <a href="#beyond">Beyond 5G</a>
+      <a href="#cards">Flashcards</a>
+      <a href="#refs">Sources</a>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <!-- OPENING -->
+    <section class="opening" id="start">
+      <h1>Shorter<br>Waves</h1>
+      <div class="opening-copy">
+        <p class="opening-lead">A 1G phone in 1983 talked to its tower with radio waves about 35 cm long. A 5G millimetre-wave link uses waves about 1 cm long. 6G research looks at waves shorter than 3 mm.</p>
+        <p>Higher frequencies mean shorter waves, smaller antennas and wider channels, and wider channels carry more data. This site uses that thread to follow every mobile generation from 1G to the 7G ideas researchers are only starting to discuss.</p>
+        <ul class="certainty" aria-label="How certain each item is">
+          <li class="c-measured"><span></span>Measured: built and tested in real networks</li>
+          <li class="c-target"><span></span>Target: agreed by standards bodies, not built yet (6G)</li>
+          <li class="c-imagined"><span></span>Imagined: research ideas with no standard (7G)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WAVELENGTH BENCH -->
+    <section class="block" id="bench" aria-labelledby="benchTitle">
+      <div class="block-head">
+        <h2 id="benchTitle">The wavelength bench</h2>
+        <p>Pick a generation or drag the slider. The wave below is drawn to scale: the box is 40 cm wide, so you can see how many wavelengths fit across it. The orange bar shows a quarter-wave antenna, the simplest antenna size for that frequency.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-presets" role="radiogroup" aria-label="Jump to a generation's frequency">
+          <button role="radio" aria-checked="false" data-g="1">1G</button>
+          <button role="radio" aria-checked="false" data-g="2">2G</button>
+          <button role="radio" aria-checked="false" data-g="3">3G</button>
+          <button role="radio" aria-checked="false" data-g="4">4G</button>
+          <button role="radio" aria-checked="true" data-g="5">5G</button>
+          <button role="radio" aria-checked="false" data-g="6" class="is-target">6G</button>
+          <button role="radio" aria-checked="false" data-g="7" class="is-imagined">7G</button>
+        </div>
+
+        <div class="bench-screen">
+          <canvas id="benchWave" aria-hidden="true"></canvas>
+          <div class="bench-scale" aria-hidden="true"><span>0</span><span>10 cm</span><span>20 cm</span><span>30 cm</span><span>40 cm</span></div>
+          <div class="antenna-track" aria-hidden="true"><div class="antenna" id="antennaBar"></div></div>
+        </div>
+
+        <label class="slider-label" for="freqSlider">Frequency</label>
+        <input type="range" id="freqSlider" min="0" max="1000" step="1" value="500" aria-describedby="freqOut">
+
+        <dl class="bench-read">
+          <div><dt>Frequency</dt><dd id="freqOut">3.5 GHz</dd></div>
+          <div><dt>Wavelength (λ = c / f)</dt><dd id="lambdaOut">8.6 cm</dd></div>
+          <div><dt>Quarter-wave antenna</dt><dd id="antOut">2.1 cm</dd></div>
+          <div><dt>Used by</dt><dd id="usedOut">5G (main mid-band)</dd></div>
+        </dl>
+        <p class="small" id="benchNote">c is the speed of light, about 300,000 km per second.</p>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="block" id="history" aria-labelledby="historyTitle">
+      <div class="block-head">
+        <h2 id="historyTitle">Timeline, 1979 to 2040</h2>
+        <p>Key moments, grouped by decade. Hollow markers are plans or guesses, not events.</p>
+        <label class="switch"><input type="checkbox" id="indiaToggle" checked><span class="switch-ui" aria-hidden="true"></span>Show milestones in India</label>
+      </div>
+      <div class="chain" id="chain"></div>
+    </section>
+
+    <!-- PROFILES -->
+    <section class="block" id="profiles" aria-labelledby="profilesTitle">
+      <div class="block-head">
+        <h2 id="profilesTitle">Generation profiles</h2>
+        <p>Choose a generation to open its profile: the key numbers, how the radio works, the technical sheet, what it did well, where it fell short, and what people used it for. Numbers in square brackets link to the sources at the bottom of the page.</p>
+      </div>
+      <div class="profiles">
+        <div class="gen-tabs" role="tablist" aria-label="Generations" id="genTabs"></div>
+        <div class="gen-panel" id="genPanel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <!-- LATENCY GAME -->
+    <section class="block" id="latency" aria-labelledby="latencyTitle">
+      <div class="block-head">
+        <h2 id="latencyTitle">Latency game: are you faster than the network?</h2>
+        <p>Latency is the delay before data starts to arrive. Press Start, wait for the panel to light up, then click or tap it as fast as you can. Your reaction time is then compared with typical network delays.</p>
+      </div>
+      <div class="game">
+        <button class="game-pad" id="gamePad" aria-live="assertive">Start</button>
+        <div class="game-out">
+          <p class="game-best" id="gameBest">Best time: not yet</p>
+          <ol class="lat-bars" id="latBars"></ol>
+          <p class="small">Network values are rough round-trip delays in typical live networks for 2G to 5G. The 6G value is the upper end of the ITU over-the-air target of 0.1 to 1 ms, so it is a goal, not a measurement. Most people react in about 200 to 300 ms.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="block" id="versus" aria-labelledby="versusTitle">
+      <div class="block-head">
+        <h2 id="versusTitle">Head to head</h2>
+        <p>Pick any two generations to compare them directly. The full table for all seven follows.</p>
+      </div>
+      <div class="versus">
+        <div class="versus-pick">
+          <label>First <select id="vsA"></select></label>
+          <span class="versus-vs" aria-hidden="true">vs</span>
+          <label>Second <select id="vsB"></select></label>
+        </div>
+        <div class="versus-cols" id="vsOut" aria-live="polite"></div>
+        <ul class="versus-facts" id="vsFacts"></ul>
+      </div>
+
+      <div class="table-wrap" tabindex="0" aria-label="Full comparison table, scroll sideways on small screens">
+        <table class="grid-table">
+          <caption>All generations compared</caption>
+          <thead><tr><th scope="col">Gen</th><th scope="col">Launched</th><th scope="col">Signal</th><th scope="col">Multiple access</th><th scope="col">Typical bands</th><th scope="col">Peak data rate</th><th scope="col">Typical latency</th><th scope="col">Main new service</th><th scope="col">Status</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BEYOND 5G -->
+    <section class="block" id="beyond" aria-labelledby="beyondTitle">
+      <div class="block-head">
+        <h2 id="beyondTitle">Beyond 5G: how sure are we?</h2>
+        <p>Articles about 6G and 7G often present guesses as facts. Here every claim sits in one of three columns, from measured to imagined.</p>
+      </div>
+
+      <div class="ladder">
+        <div class="rung rung-measured">
+          <h3>Measured</h3>
+          <p class="rung-sub">5G and 5G-Advanced, working today</p>
+          <ul>
+            <li>Massive MIMO with 64 or more antenna elements in commercial base stations</li>
+            <li>Millimetre-wave bands up to 71 GHz in the 5G NR specifications</li>
+            <li>Network slicing, which runs several virtual networks on one physical network</li>
+            <li>3GPP Release 18, the first 5G-Advanced release, completed in 2024</li>
+          </ul>
+        </div>
+        <div class="rung rung-target">
+          <h3>Target</h3>
+          <p class="rung-sub">6G, agreed on paper, not built</p>
+          <ul>
+            <li>Peak data rate of 50 to 200 Gbps (ITU-R M.2160) <a class="ref" href="#r1">[1]</a></li>
+            <li>Over-the-air latency of 0.1 to 1 ms</li>
+            <li>Positioning accurate to 1 to 10 cm</li>
+            <li>Up to 100 million connected devices per square kilometre</li>
+            <li>New spectrum around 7 to 15 GHz, to be discussed at the WRC-27 radio conference</li>
+            <li>First 6G specifications in 3GPP Release 21, planned for late 2028 to early 2029 <a class="ref" href="#r6">[6]</a></li>
+          </ul>
+        </div>
+        <div class="rung rung-imagined">
+          <h3>Imagined</h3>
+          <p class="rung-sub">7G, no standard, no plan</p>
+          <ul>
+            <li>Links at terahertz frequencies and with visible or infrared light</li>
+            <li>Networks run by AI that design and repair themselves</li>
+            <li>One network covering land, sea, air and space</li>
+            <li>Security built to resist quantum computers <a class="ref" href="#r16">[16]</a></li>
+            <li>Battery-free devices that harvest energy from radio waves or light</li>
+            <li>Brain-computer interfaces and sending touch over the network</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="progress">
+        <h3>Where 6G stands in December 2026</h3>
+        <ol class="steps" id="steps">
+          <li class="done"><b>2023</b>ITU approves the IMT-2030 framework</li>
+          <li class="done"><b>2025 to 2027</b>3GPP Release 20 studies the 6G design</li>
+          <li class="done now"><b>June 2026</b>Release 21 timeline agreed</li>
+          <li class="next"><b>2027</b>6G work item and ITU proposal window open</li>
+          <li class="next"><b>2028 to 2029</b>First 6G specifications frozen</li>
+          <li class="next"><b>About 2030</b>First commercial 6G networks</li>
+        </ol>
+        <p class="small">Filled steps have happened. Hollow steps are plans and may move. <a class="ref" href="#r5">[5]</a> <a class="ref" href="#r7">[7]</a></p>
+      </div>
+
+      <div class="seven-note">
+        <h3>Why there are no 7G numbers here</h3>
+        <p>Each generation so far got its numbers from an ITU framework first and from tested equipment later. 7G has neither. Generations have arrived about ten years apart, so 7G might appear around 2040, but that is a pattern, not a plan. One recent paper asks openly whether a 7G will be needed at all. <a class="ref" href="#r16">[16]</a></p>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="block" id="cards" aria-labelledby="cardsTitle">
+      <div class="block-head">
+        <h2 id="cardsTitle">Flashcards</h2>
+        <p>Test yourself. Click or tap a card to turn it over.</p>
+      </div>
+      <div class="deck" id="deck"></div>
+      <p class="small" id="deckCount">Cards turned: 0 of 10</p>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="block" id="refs" aria-labelledby="refsTitle">
+      <div class="block-head">
+        <h2 id="refsTitle">Sources</h2>
+        <p>Grouped by type. Standards bodies and government sources were used for figures and dates wherever possible.</p>
+      </div>
+      <div class="refs">
+        <div>
+          <h3>Standards and regulators</h3>
+          <ol class="ref-list">
+            <li id="r1">ITU-R Recommendation M.2160-0, IMT-2030 framework, 2023. <a href="https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.2160-0-202311-I!!PDF-E.pdf" target="_blank" rel="noopener">itu.int</a></li>
+            <li id="r2">ITU-R Report M.2410, minimum technical requirements for IMT-2020, 2017. <a href="https://www.itu.int/pub/R-REP-M.2410" target="_blank" rel="noopener">itu.int</a></li>
+            <li id="r3">ITU-R Working Party 5D, IMT-2030 page. <a href="https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/pages/default.aspx" target="_blank" rel="noopener">itu.int</a></li>
+            <li id="r4">ETSI, 2G and GSM technology page. <a href="https://www.etsi.org/technologies/mobile/2g" target="_blank" rel="noopener">etsi.org</a></li>
+            <li id="r5">3GPP, news on Release 20 and the plan for Release 21. <a href="https://www.3gpp.org/news-events/3gpp-news/sa-rel20" target="_blank" rel="noopener">3gpp.org</a></li>
+          </ol>
+        </div>
+        <div>
+          <h3>Industry and history</h3>
+          <ol class="ref-list" start="6">
+            <li id="r6">Qualcomm, on 3GPP's June 2026 decisions and the Release 21 timeline. <a href="https://www.qualcomm.com/news/onq/2026/06/6g-standardization-release-21-milestones" target="_blank" rel="noopener">qualcomm.com</a></li>
+            <li id="r7">IEEE ComSoc Technology Blog, ITU-R and 3GPP schedules for IMT-2030, October 2026. <a href="https://techblog.comsoc.org/2026/10/06/itu-r-wp5d-3gpp-work-schedules-for-development-of-imt-2030-terrestrial-radio-interface-rit-srit-recommendations/" target="_blank" rel="noopener">techblog.comsoc.org</a></li>
+            <li id="r8">Ericsson, 6G standardization milestones, June 2026. <a href="https://www.ericsson.com/en/blog/2026/6/6g-standardization-key-milestones-and-ran-decisions" target="_blank" rel="noopener">ericsson.com</a></li>
+            <li id="r9">IEEE Communications Society, "Happy anniversary, mobile phone". <a href="https://comsoc.org/publications/ctn/happy-anniversary-mobile-phone" target="_blank" rel="noopener">comsoc.org</a></li>
+            <li id="r10">Japan Ministry of Internal Affairs and Communications, White Paper 2022, on the 1979 NTT service. <a href="https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/whitepaper/2022/pdf/09_Section-1.pdf" target="_blank" rel="noopener">soumu.go.jp</a></li>
+            <li id="r11">NPTEL, historical context of 2G, 3G and 4G standards. <a href="https://archive.nptel.ac.in/content/storage2/courses/117104099/Historical_Context.pdf" target="_blank" rel="noopener">nptel.ac.in</a></li>
+          </ol>
+        </div>
+        <div>
+          <h3>India</h3>
+          <ol class="ref-list" start="12">
+            <li id="r12">Press Information Bureau, launch of 5G services in India, 1 October 2022. <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1864246" target="_blank" rel="noopener">pib.gov.in</a></li>
+            <li id="r13">Department of Telecommunications, Bharat 6G. <a href="https://dot.gov.in/bharat-6g" target="_blank" rel="noopener">dot.gov.in</a></li>
+            <li id="r14">Press Information Bureau, Bharat 6G Alliance and 6G spectrum roadmap, July 2026. <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2287851" target="_blank" rel="noopener">pib.gov.in</a></li>
+          </ol>
+        </div>
+        <div>
+          <h3>Research papers</h3>
+          <ol class="ref-list" start="15">
+            <li id="r15">Pennanen and others, "6G: The intelligent network of everything", arXiv:2407.09398. <a href="https://arxiv.org/abs/2407.09398" target="_blank" rel="noopener">arxiv.org</a></li>
+            <li id="r16">A. Aijaz, "Will there be a 7G?", arXiv:2609.01877, 2026. <a href="https://arxiv.org/abs/2609.01877" target="_blank" rel="noopener">arxiv.org</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <p class="end-name">Ibrahim</p>
+    <p>Roll No. 2403054, KIIT University</p>
+    <p>Activity 1: Evolution of Wireless Communication, 1G to 7G. December 2026.</p>
+    <p class="small">Drawings, diagrams and games were made for this site. Figures come from the sources above.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
